@@ -1,4 +1,3 @@
-import { Head } from '@inertiajs/react';
 import { motion } from 'framer-motion';
 import {
     Clock,
@@ -8,7 +7,7 @@ import {
     Phone,
     Truck,
 } from 'lucide-react';
-import MainLayout from '@/Layouts/MainLayout';
+import PageTitle from '@/Components/PageTitle';
 import { BUSINESS_INFO, getWhatsAppUrl } from '@/utils/constants';
 import { InstagramIcon, WhatsAppIcon } from '@/utils/icons';
 
@@ -19,7 +18,7 @@ export default function Location() {
 
     return (
         <>
-            <Head title="Lokasi Workshop & Kontak Bekasi Utara" />
+            <PageTitle title="Lokasi Workshop & Kontak Bekasi Utara" />
 
             {/* Header */}
             <section className="border-b border-slate-200/80 bg-white bg-dot-matrix py-14 sm:py-16">
@@ -44,7 +43,7 @@ export default function Location() {
 
             {/* 2-Column Balanced Layout */}
             <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-                <div className="grid items-stretch gap-8 lg:grid-cols-12">
+                <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
                     {/* Left Column: Workshop Info Card */}
                     <motion.div
                         initial={{ opacity: 0, y: 16 }}
@@ -150,7 +149,7 @@ export default function Location() {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 whileTap={{ scale: 0.96 }}
-                                className="inline-flex w-full items-center justify-center gap-2.5 rounded-xl bg-[#16A34A] px-5 py-3.5 text-sm font-bold text-white shadow-md shadow-green-600/20 transition hover:bg-[#15803D]"
+                                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-xl bg-[#16A34A] px-5 py-3.5 text-base font-bold text-white shadow-md shadow-green-600/20 transition hover:bg-[#15803D]"
                             >
                                 <WhatsAppIcon className="h-5 w-5" />
                                 <span>
@@ -164,7 +163,7 @@ export default function Location() {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 whileTap={{ scale: 0.96 }}
-                                className="inline-flex w-full items-center justify-center gap-2.5 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-800 transition hover:border-pink-300 hover:bg-pink-50/40 hover:text-pink-700"
+                                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-xl border border-slate-200 bg-white px-5 py-3 text-base font-bold text-slate-800 transition hover:border-pink-300 hover:bg-pink-50/40 hover:text-pink-700"
                             >
                                 <InstagramIcon className="h-4 w-4 text-pink-600" />
                                 <span>
@@ -194,7 +193,7 @@ export default function Location() {
                             <iframe
                                 title="Peta Lokasi Workshop Service Gen Z di Bekasi Utara"
                                 src={BUSINESS_INFO.mapsEmbedUrl}
-                                className="h-[380px] w-full border-0 sm:h-[460px] lg:h-full lg:min-h-[460px]"
+                                className="h-[360px] w-full border-0 sm:h-[460px] lg:h-full lg:min-h-[460px]"
                                 loading="lazy"
                                 referrerPolicy="no-referrer-when-downgrade"
                                 allowFullScreen
@@ -206,7 +205,7 @@ export default function Location() {
                             target="_blank"
                             rel="noopener noreferrer"
                             whileTap={{ scale: 0.96 }}
-                            className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-600 to-sky-500 px-6 py-3.5 text-sm font-bold text-white shadow-sm shadow-sky-600/25 transition hover:brightness-105"
+                            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-600 to-sky-500 px-6 py-3.5 text-base font-bold text-white shadow-sm shadow-sky-600/25 transition hover:brightness-105"
                         >
                             <Navigation
                                 className="h-4 w-4"
@@ -224,5 +223,3 @@ export default function Location() {
         </>
     );
 }
-
-Location.layout = (page) => <MainLayout>{page}</MainLayout>;

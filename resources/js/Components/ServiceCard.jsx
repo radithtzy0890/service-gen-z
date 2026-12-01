@@ -84,7 +84,7 @@ export default function ServiceCard({ service, variants = null }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     whileTap={{ scale: 0.96 }}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#16A34A] px-4 py-3 text-sm font-semibold text-white shadow-sm shadow-green-600/20 transition hover:bg-[#15803D]"
+                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#16A34A] px-4 py-3 text-base font-semibold text-white shadow-sm shadow-green-600/20 transition hover:bg-[#15803D]"
                 >
                     <WhatsAppIcon className="h-4 w-4" />
                     <span>Konsultasi Kerusakan via WA</span>

@@ -8,7 +8,10 @@ export default function FloatingWhatsApp() {
     );
 
     return (
-        <div className="fixed bottom-5 right-5 z-40 flex items-center gap-3 sm:bottom-6 sm:right-6">
+        <div
+            className="fixed right-4 z-40 flex items-center gap-3 sm:right-6"
+            style={{ bottom: 'calc(1rem + env(safe-area-inset-bottom, 0px))' }}
+        >
             <motion.a
                 href={waHref}
                 target="_blank"
@@ -16,7 +19,7 @@ export default function FloatingWhatsApp() {
                 aria-label="Chat Teknisi Sekarang via WhatsApp"
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.96 }}
-                className="group relative inline-flex items-center gap-2.5 rounded-full bg-[#16A34A] px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-green-600/30 transition-colors hover:bg-[#15803D]"
+                className="group relative inline-flex min-h-[48px] min-w-[48px] items-center justify-center gap-2.5 rounded-full bg-[#16A34A] px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-green-600/30 transition-colors hover:bg-[#15803D]"
             >
                 <span
                     aria-hidden="true"

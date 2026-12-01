@@ -1,42 +1,62 @@
-import { Head } from '@inertiajs/react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Camera } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import CategoryTabs from '@/Components/CategoryTabs';
+import PageTitle from '@/Components/PageTitle';
 import PortfolioCard from '@/Components/PortfolioCard';
 import PortfolioLightbox from '@/Components/PortfolioLightbox';
-import MainLayout from '@/Layouts/MainLayout';
+import { PORTFOLIOS_DATA } from '@/data/serviceData';
 import { CATEGORIES } from '@/utils/constants';
 
-export default function Gallery({
-    portfolios = [],
-    initialCategory = 'Semua',
-}) {
+export default function Gallery() {
+    const [searchParams, setSearchParams] = useSearchParams();
+    const queryCategory = searchParams.get('kategori') || 'Semua';
+
     const [activeCategory, setActiveCategory] = useState(
-        CATEGORIES.includes(initialCategory) ? initialCategory : 'Semua',
+        CATEGORIES.includes(queryCategory) ? queryCategory : 'Semua',
     );
     const [selectedPortfolio, setSelectedPortfolio] = useState(null);
 
+    useEffect(() => {
+        if (CATEGORIES.includes(queryCategory)) {
+            setActiveCategory(queryCategory);
+        } else {
+            setActiveCategory('Semua');
+        }
+    }, [queryCategory]);
+
+    const handleCategoryChange = (category) => {
+        setActiveCategory(category);
+        if (category === 'Semua') {
+            setSearchParams({});
+        } else {
+            setSearchParams({ kategori: category });
+        }
+    };
+
     const categoryCounts = useMemo(() => {
-        const counts = { Semua: portfolios.length };
+        const counts = { Semua: PORTFOLIOS_DATA.length };
         for (const cat of CATEGORIES) {
             if (cat !== 'Semua') {
-                counts[cat] = portfolios.filter(
+                counts[cat] = PORTFOLIOS_DATA.filter(
                     (p) => p.category === cat,
                 ).length;
             }
         }
         return counts;
-    }, [portfolios]);
+    }, []);
 
     const filteredPortfolios = useMemo(() => {
-        if (activeCategory === 'Semua') return portfolios;
-        return portfolios.filter((item) => item.category === activeCategory);
-    }, [portfolios, activeCategory]);
+        if (activeCategory === 'Semua') return PORTFOLIOS_DATA;
+        return PORTFOLIOS_DATA.filter(
+            (item) => item.category === activeCategory,
+        );
+    }, [activeCategory]);
 
     return (
         <>
-            <Head title="Galeri Foto Hasil Perbaikan" />
+            <PageTitle title="Galeri Foto Hasil Perbaikan" />
 
             {/* Header */}
             <section className="border-b border-slate-200/80 bg-white bg-dot-matrix py-14 sm:py-16">
@@ -64,7 +84,7 @@ export default function Gallery({
                 <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                     <CategoryTabs
                         activeCategory={activeCategory}
-                        onChange={setActiveCategory}
+                        onChange={handleCategoryChange}
                         layoutId="galleryCategoryTab"
                         counts={categoryCounts}
                     />
@@ -90,7 +110,7 @@ export default function Gallery({
                 ) : (
                     <motion.div
                         layout
-                        className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+                        className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
                     >
                         <AnimatePresence mode="popLayout">
                             {filteredPortfolios.map((portfolio) => (
@@ -112,5 +132,3 @@ export default function Gallery({
         </>
     );
 }
-
-Gallery.layout = (page) => <MainLayout>{page}</MainLayout>;

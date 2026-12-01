@@ -1,4 +1,3 @@
-import { Head, Link } from '@inertiajs/react';
 import { motion } from 'framer-motion';
 import {
     ArrowRight,
@@ -12,10 +11,12 @@ import {
     Truck,
 } from 'lucide-react';
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import MarqueeTicker from '@/Components/MarqueeTicker';
+import PageTitle from '@/Components/PageTitle';
 import PortfolioCard from '@/Components/PortfolioCard';
 import PortfolioLightbox from '@/Components/PortfolioLightbox';
-import MainLayout from '@/Layouts/MainLayout';
+import { HERO_WORKSHOP_IMAGE, PORTFOLIOS_DATA } from '@/data/serviceData';
 import { getWhatsAppUrl } from '@/utils/constants';
 import { WhatsAppIcon } from '@/utils/icons';
 
@@ -95,8 +96,9 @@ const HIGHLIGHT_CATEGORIES = [
     },
 ];
 
-export default function Home({ latestPortfolios = [] }) {
+export default function Home() {
     const [selectedPortfolio, setSelectedPortfolio] = useState(null);
+    const latestPortfolios = PORTFOLIOS_DATA.slice(0, 4);
 
     const heroWaUrl = getWhatsAppUrl(
         'Halo Service Gen Z, saya mau konsultasi perbaikan perangkat',
@@ -104,7 +106,7 @@ export default function Home({ latestPortfolios = [] }) {
 
     return (
         <>
-            <Head title="Beranda — Service HP, Laptop & Elektronik Bekasi Utara" />
+            <PageTitle title="Beranda — Service HP, Laptop & Elektronik Bekasi Utara" />
 
             {/* 1. Two-Column Photo-Driven Hero Section */}
             <section className="relative overflow-hidden bg-gradient-to-b from-white via-[#F8FAFC] to-[#F8FAFC] bg-dot-matrix">
@@ -117,7 +119,7 @@ export default function Home({ latestPortfolios = [] }) {
                     className="pointer-events-none absolute -bottom-24 left-0 h-80 w-80 rounded-full bg-sky-100/50 blur-3xl"
                 />
 
-                <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 sm:pb-20 sm:pt-16 lg:px-8 lg:py-24">
+                <div className="relative mx-auto max-w-7xl px-4 pb-14 pt-10 sm:px-6 sm:pb-20 sm:pt-14 lg:px-8 lg:py-20">
                     <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
                         {/* Left Column: Copy & Primary CTAs */}
                         <motion.div
@@ -137,7 +139,7 @@ export default function Home({ latestPortfolios = [] }) {
                                 <span>Workshop Elektronik • Bekasi Utara</span>
                             </div>
 
-                            <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-[3.25rem] lg:leading-[1.12]">
+                            <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-[3.25rem] lg:leading-[1.12]">
                                 Service Cepat,{' '}
                                 <span className="bg-gradient-to-r from-sky-600 to-sky-500 bg-clip-text text-transparent">
                                     Cek Jujur
@@ -171,7 +173,7 @@ export default function Home({ latestPortfolios = [] }) {
                                     rel="noopener noreferrer"
                                     whileHover={{ y: -2 }}
                                     whileTap={{ scale: 0.96 }}
-                                    className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#16A34A] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-green-600/25 transition hover:bg-[#15803D]"
+                                    className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-xl bg-[#16A34A] px-6 py-3.5 text-base font-bold text-white shadow-lg shadow-green-600/25 transition hover:bg-[#15803D]"
                                 >
                                     <WhatsAppIcon className="h-5 w-5" />
                                     <span>Konsultasi via WhatsApp</span>
@@ -179,8 +181,8 @@ export default function Home({ latestPortfolios = [] }) {
 
                                 <motion.div whileTap={{ scale: 0.96 }}>
                                     <Link
-                                        href="/layanan"
-                                        className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3.5 text-sm font-bold text-slate-800 shadow-xs transition hover:border-sky-300 hover:bg-sky-50/50 hover:text-sky-700 sm:w-auto"
+                                        to="/layanan"
+                                        className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3.5 text-base font-bold text-slate-800 shadow-xs transition hover:border-sky-300 hover:bg-sky-50/50 hover:text-sky-700 sm:w-auto"
                                     >
                                         <span>Lihat Layanan</span>
                                         <ArrowRight
@@ -192,7 +194,7 @@ export default function Home({ latestPortfolios = [] }) {
                             </div>
 
                             {/* Service Method Strip */}
-                            <div className="mt-9 grid gap-3 border-t border-slate-200/80 pt-6 sm:grid-cols-3">
+                            <div className="mt-9 grid grid-cols-1 gap-4 border-t border-slate-200/80 pt-6 sm:grid-cols-3">
                                 {SERVICE_METHODS.map((method) => {
                                     const Icon = method.icon;
                                     return (
@@ -233,7 +235,7 @@ export default function Home({ latestPortfolios = [] }) {
                         >
                             <div className="aspect-[4/3] overflow-hidden rounded-2xl border border-slate-200/90 bg-slate-100 shadow-xl">
                                 <img
-                                    src="/images/hero-workshop.jpg"
+                                    src={HERO_WORKSHOP_IMAGE}
                                     alt="Teknisi Service Gen Z Bekasi Utara sedang memperbaiki perangkat elektronik di meja kerja"
                                     className="h-full w-full object-cover"
                                 />
@@ -253,7 +255,7 @@ export default function Home({ latestPortfolios = [] }) {
                         <span className="text-xs font-bold uppercase tracking-widest text-sky-600">
                             Spesialisasi Workshop
                         </span>
-                        <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+                        <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
                             Layanan Perbaikan Utama
                         </h2>
                         <p className="mt-2 max-w-2xl text-base leading-relaxed text-slate-600">
@@ -263,8 +265,8 @@ export default function Home({ latestPortfolios = [] }) {
                         </p>
                     </div>
                     <Link
-                        href="/layanan"
-                        className="inline-flex items-center gap-2 self-start rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-800 shadow-xs transition hover:border-sky-300 hover:text-sky-700 md:self-auto"
+                        to="/layanan"
+                        className="inline-flex min-h-[44px] items-center gap-2 self-start rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-800 shadow-xs transition hover:border-sky-300 hover:text-sky-700 md:self-auto"
                     >
                         <span>Semua Layanan</span>
                         <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -276,7 +278,7 @@ export default function Home({ latestPortfolios = [] }) {
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.15 }}
-                    className="mt-10 grid gap-6 md:grid-cols-3"
+                    className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
                 >
                     {HIGHLIGHT_CATEGORIES.map((item) => {
                         const Icon = item.icon;
@@ -327,8 +329,8 @@ export default function Home({ latestPortfolios = [] }) {
                                 <div className="mt-6 border-t border-slate-100 pt-4">
                                     <motion.div whileTap={{ scale: 0.96 }}>
                                         <Link
-                                            href={`/layanan?kategori=${encodeURIComponent(item.category)}`}
-                                            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-sky-600"
+                                            to={`/layanan?kategori=${encodeURIComponent(item.category)}`}
+                                            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-sky-600"
                                         >
                                             <span>
                                                 Lihat Layanan {item.category}
@@ -354,7 +356,7 @@ export default function Home({ latestPortfolios = [] }) {
                             <span className="text-xs font-bold uppercase tracking-widest text-sky-600">
                                 Bukti Pengerjaan Nyata
                             </span>
-                            <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+                            <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
                                 Galeri Hasil Kerja Terbaru
                             </h2>
                             <p className="mt-2 max-w-2xl text-base leading-relaxed text-slate-600">
@@ -366,8 +368,8 @@ export default function Home({ latestPortfolios = [] }) {
 
                         <motion.div whileTap={{ scale: 0.96 }}>
                             <Link
-                                href="/galeri"
-                                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-sky-600 to-sky-500 px-5 py-3 text-sm font-bold text-white shadow-sm shadow-sky-600/25 transition hover:brightness-105"
+                                to="/galeri"
+                                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-gradient-to-r from-sky-600 to-sky-500 px-5 py-3 text-sm font-bold text-white shadow-sm shadow-sky-600/25 transition hover:brightness-105"
                             >
                                 <span>Lihat Semua Galeri Foto</span>
                                 <ArrowRight
@@ -383,7 +385,7 @@ export default function Home({ latestPortfolios = [] }) {
                         initial="hidden"
                         whileInView="visible"
                         viewport={{ once: true, amount: 0.15 }}
-                        className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
+                        className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"
                     >
                         {latestPortfolios.map((portfolio) => (
                             <PortfolioCard
@@ -404,7 +406,7 @@ export default function Home({ latestPortfolios = [] }) {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.2 }}
                     transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                    className="relative overflow-hidden rounded-3xl border border-sky-200/80 bg-gradient-to-br from-white via-sky-50/60 to-white p-8 shadow-soft sm:p-12"
+                    className="relative overflow-hidden rounded-3xl border border-sky-200/80 bg-gradient-to-br from-white via-sky-50/60 to-white p-7 shadow-soft sm:p-12"
                 >
                     <div
                         aria-hidden="true"
@@ -435,7 +437,7 @@ export default function Home({ latestPortfolios = [] }) {
                                 rel="noopener noreferrer"
                                 whileHover={{ y: -2 }}
                                 whileTap={{ scale: 0.96 }}
-                                className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#16A34A] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-green-600/25 transition hover:bg-[#15803D]"
+                                className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-xl bg-[#16A34A] px-6 py-3.5 text-base font-bold text-white shadow-lg shadow-green-600/25 transition hover:bg-[#15803D]"
                             >
                                 <WhatsAppIcon className="h-5 w-5" />
                                 <span>Chat WhatsApp Sekarang</span>
@@ -443,8 +445,8 @@ export default function Home({ latestPortfolios = [] }) {
 
                             <motion.div whileTap={{ scale: 0.96 }}>
                                 <Link
-                                    href="/lokasi"
-                                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3.5 text-sm font-bold text-slate-800 transition hover:border-sky-300 hover:text-sky-700 sm:w-auto"
+                                    to="/lokasi"
+                                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3.5 text-base font-bold text-slate-800 transition hover:border-sky-300 hover:text-sky-700 sm:w-auto"
                                 >
                                     <MapPin
                                         className="h-4 w-4 text-sky-600"
@@ -465,5 +467,3 @@ export default function Home({ latestPortfolios = [] }) {
         </>
     );
 }
-
-Home.layout = (page) => <MainLayout>{page}</MainLayout>;

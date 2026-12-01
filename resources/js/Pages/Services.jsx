@@ -1,10 +1,11 @@
-import { Head } from '@inertiajs/react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CheckCircle2, ClipboardCheck, ShieldCheck, Wrench } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import CategoryTabs from '@/Components/CategoryTabs';
+import PageTitle from '@/Components/PageTitle';
 import ServiceCard from '@/Components/ServiceCard';
-import MainLayout from '@/Layouts/MainLayout';
+import { SERVICES_DATA } from '@/data/serviceData';
 import { CATEGORIES } from '@/utils/constants';
 
 const TRANSPARENCY_STEPS = [
@@ -25,31 +26,53 @@ const TRANSPARENCY_STEPS = [
     },
 ];
 
-export default function Services({ services = [], initialCategory = 'Semua' }) {
+export default function Services() {
+    const [searchParams, setSearchParams] = useSearchParams();
+    const queryCategory = searchParams.get('kategori') || 'Semua';
+
     const [activeCategory, setActiveCategory] = useState(
-        CATEGORIES.includes(initialCategory) ? initialCategory : 'Semua',
+        CATEGORIES.includes(queryCategory) ? queryCategory : 'Semua',
     );
 
+    useEffect(() => {
+        if (CATEGORIES.includes(queryCategory)) {
+            setActiveCategory(queryCategory);
+        } else {
+            setActiveCategory('Semua');
+        }
+    }, [queryCategory]);
+
+    const handleCategoryChange = (category) => {
+        setActiveCategory(category);
+        if (category === 'Semua') {
+            setSearchParams({});
+        } else {
+            setSearchParams({ kategori: category });
+        }
+    };
+
     const categoryCounts = useMemo(() => {
-        const counts = { Semua: services.length };
+        const counts = { Semua: SERVICES_DATA.length };
         for (const cat of CATEGORIES) {
             if (cat !== 'Semua') {
-                counts[cat] = services.filter((s) => s.category === cat).length;
+                counts[cat] = SERVICES_DATA.filter(
+                    (s) => s.category === cat,
+                ).length;
             }
         }
         return counts;
-    }, [services]);
+    }, []);
 
     const filteredServices = useMemo(() => {
-        if (activeCategory === 'Semua') return services;
-        return services.filter(
+        if (activeCategory === 'Semua') return SERVICES_DATA;
+        return SERVICES_DATA.filter(
             (service) => service.category === activeCategory,
         );
-    }, [services, activeCategory]);
+    }, [activeCategory]);
 
     return (
         <>
-            <Head title="Daftar Layanan Perbaikan" />
+            <PageTitle title="Daftar Layanan Perbaikan" />
 
             {/* Header */}
             <section className="border-b border-slate-200/80 bg-white bg-dot-matrix py-14 sm:py-16">
@@ -71,7 +94,7 @@ export default function Services({ services = [], initialCategory = 'Semua' }) {
                     </div>
 
                     {/* 3-Step Transparency Strip */}
-                    <div className="mt-8 grid gap-4 md:grid-cols-3">
+                    <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
                         {TRANSPARENCY_STEPS.map((step) => {
                             const Icon = step.icon;
                             return (
@@ -105,7 +128,7 @@ export default function Services({ services = [], initialCategory = 'Semua' }) {
                 <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                     <CategoryTabs
                         activeCategory={activeCategory}
-                        onChange={setActiveCategory}
+                        onChange={handleCategoryChange}
                         layoutId="categoryTab"
                         counts={categoryCounts}
                     />
@@ -131,7 +154,7 @@ export default function Services({ services = [], initialCategory = 'Semua' }) {
                 ) : (
                     <motion.div
                         layout
-                        className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+                        className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
                     >
                         <AnimatePresence mode="popLayout">
                             {filteredServices.map((service) => (
@@ -147,5 +170,3 @@ export default function Services({ services = [], initialCategory = 'Semua' }) {
         </>
     );
 }
-
-Services.layout = (page) => <MainLayout>{page}</MainLayout>;
